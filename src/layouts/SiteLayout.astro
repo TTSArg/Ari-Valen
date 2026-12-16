@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+import type { Locale } from "@/content/landing";
+
+interface Props {
+  language: Locale;
+  title: string;
+  description: string;
+}
+
+const { language, title, description } = Astro.props;
+const canonical = Astro.site ? new URL(`/${language}/`, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1320" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={language === "es" ? "es_AR" : "en_US"} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {Astro.site && <link rel="alternate" hreflang="es" href={new URL("/es/", Astro.site)} />}
+    {Astro.site && <link rel="alternate" hreflang="en" href={new URL("/en/", Astro.site)} />}
+    {Astro.site && <link rel="alternate" hreflang="x-default" href={new URL("/es/", Astro.site)} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "tango-sanity-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../node_modules/sanity/bin/sanity dev",
+    "build": "node ../node_modules/sanity/bin/sanity build"
+  },
+  "dependencies": {
+    "@sanity/vision": "^7.1.0",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
+  }
+}

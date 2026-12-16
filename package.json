@@ -1,0 +1,29 @@
+{
+  "name": "ariel-valentina-tango",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "studio"
+  ],
+  "scripts": {
+    "dev": "node ./node_modules/astro/bin/astro.mjs dev",
+    "build": "node ./node_modules/astro/bin/astro.mjs build",
+    "preview": "node ./node_modules/astro/bin/astro.mjs preview",
+    "sanity": "npm run dev --workspace studio",
+    "sanity:build": "npm run build --workspace studio"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@sanity/client": "^8.18.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3"
+  }
+}

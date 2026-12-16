@@ -1,0 +1,216 @@
+---
+import LightboxGallery from "@/components/LightboxGallery";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { cloudinaryImage } from "@/lib/cloudinary";
+import { getLandingContent } from "@/lib/sanity";
+import { sectionLabels, type Locale } from "@/content/landing";
+
+export function getStaticPaths() {
+  return ["es", "en"].map((lang) => ({ params: { lang } }));
+}
+
+const language = Astro.params.lang as Locale;
+const content = await getLandingContent(language);
+const labels = sectionLabels[language];
+const portrait = cloudinaryImage(content.portrait, 1000);
+const heroPhoto = cloudinaryImage(content.heroPhoto, 2000);
+const galleryPhotos = content.gallery
+  .map((photo) => ({
+    src: cloudinaryImage(photo, 900),
+    alt: photo.alt ?? "",
+  }))
+  .filter((photo): photo is { src: string; alt: string } => Boolean(photo.src));
+
+function videoEmbed(url: string): string | undefined {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === "youtu.be") {
+      return `https://www.youtube-nocookie.com/embed/${parsed.pathname.slice(1)}`;
+    }
+    if (parsed.hostname === "youtube.com" || parsed.hostname === "www.youtube.com") {
+      const id = parsed.searchParams.get("v") ?? parsed.pathname.match(/\/embed\/([^/]+)/)?.[1];
+      return id ? `https://www.youtube-nocookie.com/embed/${id}` : undefined;
+    }
+    if (parsed.hostname === "vimeo.com" || parsed.hostname === "www.vimeo.com") {
+      const id = parsed.pathname.split("/").filter(Boolean).pop();
+      return id && /^\d+$/.test(id) ? `https://player.vimeo.com/video/${id}` : undefined;
+    }
+  } catch {
+    return undefined;
+  }
+}
+---
+
+<SiteLayout language={language} title={content.title} description={content.description}>
+  <a class="skip-link" href="#main">{language === "es" ? "Saltar al contenido" : "Skip to content"}</a>
+  <header class="site-header">
+    <a aria-label="Ariel and Valentina, home" class="brand" href="#inicio">A <span class="brand-amp">&amp;</span> V</a>
+    <nav aria-label={language === "es" ? "Navegación principal" : "Main navigation"} class="site-nav">
+      <a class="section-link" href="#duo">{labels.about}</a>
+      <a class="section-link" href="#clases">{labels.classes}</a>
+      <a class="section-link" href="#videos">{labels.videos}</a>
+      <a class="section-link" href="#gira">{labels.tours}</a>
+      <a class="section-link" href="#contacto">{labels.contact}</a>
+      <span aria-label="Language" class="locale-switch">
+        <a aria-current={language === "es" ? "page" : undefined} href="/es/">ES</a>
+        <a aria-current={language === "en" ? "page" : undefined} href="/en/">EN</a>
+      </span>
+    </nav>
+    <details class="mobile-menu">
+      <summary>{language === "es" ? "Menú" : "Menu"} ☰</summary>
+      <nav aria-label={language === "es" ? "Navegación móvil" : "Mobile navigation"} class="mobile-menu-panel">
+        <a href="#duo">{labels.about}</a>
+        <a href="#clases">{labels.classes}</a>
+        <a href="#videos">{labels.videos}</a>
+        <a href="#gira">{labels.tours}</a>
+        <a href="#contacto">{labels.contact}</a>
+      </nav>
+    </details>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="hero-title" class="hero" id="inicio">
+      {heroPhoto && <img alt="" class="hero-photo" fetchpriority="high" src={heroPhoto} />}
+      <p class="eyebrow">{content.heroEyebrow}</p>
+      <h1 id="hero-title">{content.heroHeadline}</h1>
+      <p class="hero-copy">{content.heroCopy}</p>
+      <div class="cta-row">
+        <a class="button button-secondary" href="#videos">{labels.watch}</a>
+        <a class="button" href="#clases">{labels.classes} &amp; workshops</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-title" class="section" id="duo">
+      <p class="tag">{labels.about}</p>
+      <div class="duo-grid">
+        <div class="portrait">
+          {portrait
+            ? <img alt={content.portrait?.alt ?? ""} loading="lazy" src={portrait} />
+            : <p><strong>{language === "es" ? "Foto principal de la pareja" : "Main portrait of the couple"}</strong>4:5 · Cloudinary</p>}
+        </div>
+        <div class="bio-copy">
+          <h2 id="about-title">{content.aboutTitle}</h2>
+          {content.aboutParagraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          <div class="credentials">
+            {content.credentials.map((item) => (
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label={language === "es" ? "Nuestra filosofía" : "Our philosophy"} class="section section-alt">
+      <blockquote class="quote">“{content.quote}”</blockquote>
+      <div class="card-grid">
+        {content.values.map((item, index) => (
+          <article class="card">
+            <span class="card-number">{["I", "II", "III"][index] ?? String(index + 1)}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="classes-title" class="section" id="clases">
+      <p class="tag">{labels.classes} &amp; workshops</p>
+      <h2 id="classes-title">{content.classesTitle}</h2>
+      <div class="card-grid">
+        {content.classes.map((item, index) => (
+          <article class="card">
+            <span class="card-number">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            {content.email
+              ? <a class="card-meta" href={`mailto:${content.email}?subject=${encodeURIComponent(item.title)}`}>{item.cta} →</a>
+              : <span class="card-meta">{item.cta} →</span>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="videos-title" class="section section-alt" id="videos">
+      <p class="tag">{language === "es" ? "Escenario y salón" : "Stage & salon"}</p>
+      <h2 id="videos-title">{content.videosTitle}</h2>
+      {content.videos.length ? (
+        <>
+          {content.videos.slice(0, 1).map((video) => (
+            <div>
+              {videoEmbed(video.url)
+                ? <iframe class="video-frame" src={videoEmbed(video.url)} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                : <div class="media-placeholder video-frame"><p><strong>{video.title}</strong>{language === "es" ? "Enlace de video no válido" : "Invalid video link"}</p></div>}
+              <div class="video-heading">
+                <h3>{video.title}</h3>
+                {video.cityYear && <span>{video.cityYear}</span>}
+              </div>
+            </div>
+          ))}
+          {content.videos.length > 1 && (
+            <div class="video-grid">
+              {content.videos.slice(1, 3).map((video) => (
+                <div>
+                  {videoEmbed(video.url)
+                    ? <iframe class="video-frame" src={videoEmbed(video.url)} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    : <div class="media-placeholder video-frame"><p><strong>{video.title}</strong>{language === "es" ? "Enlace de video no válido" : "Invalid video link"}</p></div>}
+                  <div class="video-heading"><h3>{video.title}</h3><span>{video.cityYear}</span></div>
+                </div>
+              ))}
+            </div>
+          )}
+        </>
+      ) : (
+        <div class="media-placeholder video-frame">
+          <p><strong>{language === "es" ? "Video destacado" : "Featured video"}</strong>{language === "es" ? "Agregá un enlace de YouTube o Vimeo desde Sanity" : "Add a YouTube or Vimeo link in Sanity"}</p>
+        </div>
+      )}
+      <h3 class="serif" style="margin: 2.5rem 0 0; font-size: 1.7rem;">{content.galleryTitle}</h3>
+      {galleryPhotos.length
+        ? <LightboxGallery client:visible photos={galleryPhotos} />
+        : <div aria-label={content.galleryTitle} class="gallery-grid">
+            {Array.from({ length: 4 }, (_, index) => (
+              <div class="media-placeholder gallery-placeholder"><p>{language === "es" ? `Foto ${index + 1}` : `Photo ${index + 1}`}</p></div>
+            ))}
+          </div>}
+    </section>
+
+    <section aria-labelledby="tour-title" class="section" id="gira">
+      <p class="tag">{language === "es" ? "Gira internacional" : "International tour"}</p>
+      <h2 id="tour-title">{content.tourTitle}</h2>
+      {content.tours.length ? content.tours.map((tour) => (
+        <div class="tour-row">
+          <span class="tour-city">{tour.city}</span>
+          <span class="tour-detail">{tour.detail}</span>
+          {tour.url
+            ? <a class="tour-status" href={tour.url} rel="noreferrer" target="_blank">{tour.status} →</a>
+            : <span class="tour-status">{tour.status}</span>}
+        </div>
+      )) : (
+        <p class="bio-copy">{language === "es" ? "Las próximas fechas y ciudades se publicarán aquí." : "Upcoming dates and cities will be published here."}</p>
+      )}
+    </section>
+
+    <section aria-labelledby="contact-title" class="section section-alt" id="contacto">
+      <div class="contact">
+        <p class="tag">{labels.contact}</p>
+        <h2 id="contact-title">{content.contactTitle}</h2>
+        <p class="contact-copy">{content.contactCopy}</p>
+        {content.email
+          ? <a class="button" href={`mailto:${content.email}`}>{language === "es" ? "Escribinos" : "Write to us"}</a>
+          : <p class="card-meta">{language === "es" ? "Agregá el correo de contacto en Sanity para recibir consultas." : "Add a contact email in Sanity to receive enquiries."}</p>}
+        <div class="social-links">
+          {content.instagram && <a href={content.instagram} rel="noreferrer" target="_blank">Instagram</a>}
+          {content.youtube && <a href={content.youtube} rel="noreferrer" target="_blank">YouTube</a>}
+          {content.whatsapp && <a href={`https://wa.me/${content.whatsapp.replace(/\D/g, "")}`} rel="noreferrer" target="_blank">WhatsApp</a>}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© {new Date().getFullYear()} Ariel Giordanengo &amp; Valentina Belizán</footer>
+</SiteLayout>
