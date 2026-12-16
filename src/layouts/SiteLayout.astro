@@ -52,9 +52,16 @@ const canonical = Astro.site ? new URL(`/${language}/`, Astro.site) : undefined;
 
       const hero = document.querySelector<HTMLElement>(".hero");
       const heroPhoto = hero?.querySelector<HTMLImageElement>(".hero-photo");
+      const heroContent = hero?.querySelector<HTMLElement>(".hero-content");
 
       if (hero && heroPhoto) {
+        const mobileViewport = window.matchMedia("(max-width: 560px)");
         const updateHeroHeight = () => {
+          if (mobileViewport.matches) {
+            hero.style.height = `${Math.max(window.innerHeight, heroContent?.scrollHeight ?? 0)}px`;
+            return;
+          }
+
           if (!heroPhoto.naturalWidth || !heroPhoto.naturalHeight) return;
 
           const fullImageHeight = hero.clientWidth * heroPhoto.naturalHeight / heroPhoto.naturalWidth;

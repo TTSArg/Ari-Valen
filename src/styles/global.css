@@ -634,6 +634,46 @@ em {
     padding: 4.5rem 6%;
   }
 
+  .hero {
+    grid-template-rows: auto;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .hero-photo {
+    position: absolute;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-position: center;
+    transform: translate(-50%, -18.88%) scale(0.7225);
+    transform-origin: center;
+  }
+
+  .hero-content .eyebrow {
+    position: static;
+    width: 88%;
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.5916rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(1.938rem, 7.65vw, 2.652rem);
+    line-height: 1.04;
+  }
+
+  .hero-copy {
+    font-size: 1.25rem;
+  }
+
   .brand {
     font-size: 1.2rem;
   }
@@ -648,6 +688,17 @@ em {
 
   .button {
     width: 100%;
+  }
+}
+
+@media (min-width: 901px) {
+  .hero-content .eyebrow {
+    font-size: 0.82rem;
+    transform: translateY(0.5rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.9rem, 7.5vw, 6rem);
   }
 }
 
