@@ -13,7 +13,7 @@ const language = Astro.params.lang as Locale;
 const content = await getLandingContent(language);
 const labels = sectionLabels[language];
 const portrait = cloudinaryImage(content.portrait, 1000);
-const heroPhoto = cloudinaryImage(content.heroPhoto, 2000);
+const heroPhoto = cloudinaryImage(content.heroPhoto, 2600, 30);
 const galleryPhotos = content.gallery
   .map((photo) => ({
     src: cloudinaryImage(photo, 900),
@@ -69,14 +69,16 @@ function videoEmbed(url: string): string | undefined {
   </header>
 
   <main id="main">
-    <section aria-labelledby="hero-title" class="hero" id="inicio">
+    <section aria-labelledby="hero-title" class={heroPhoto ? "hero" : "hero hero-no-photo"} id="inicio">
       {heroPhoto && <img alt="" class="hero-photo" fetchpriority="high" src={heroPhoto} />}
-      <p class="eyebrow">{content.heroEyebrow}</p>
-      <h1 id="hero-title">{content.heroHeadline}</h1>
-      <p class="hero-copy">{content.heroCopy}</p>
-      <div class="cta-row">
-        <a class="button button-secondary" href="#videos">{labels.watch}</a>
-        <a class="button" href="#clases">{labels.classes} &amp; workshops</a>
+      <div class="hero-content">
+        <p class="eyebrow">{content.heroEyebrow}</p>
+        <h1 id="hero-title">{content.heroHeadline}</h1>
+        <p class="hero-copy">{content.heroCopy}</p>
+        <div class="cta-row">
+          <a class="button button-secondary" href="#videos">{labels.watch}</a>
+          <a class="button" href="#clases">{labels.classes} &amp; workshops</a>
+        </div>
       </div>
     </section>
 
