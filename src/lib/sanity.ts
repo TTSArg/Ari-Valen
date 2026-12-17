@@ -9,7 +9,7 @@ const client = projectId
       projectId,
       dataset,
       apiVersion: "2025-01-01",
-      useCdn: import.meta.env.PROD,
+      useCdn: false,
       token: import.meta.env.SANITY_API_READ_TOKEN,
     })
   : undefined;
