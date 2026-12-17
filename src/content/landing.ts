@@ -39,11 +39,11 @@ export interface LandingContent {
 export const fallbackContent: Record<Locale, LandingContent> = {
   es: {
     language: "es",
-    title: "Ariel Giordanengo & Valentina Belizán — Tango Argentino",
+    title: "Ariel Giorda & Valentina Belizán — Tango Argentino",
     description:
-      "Ariel Giordanengo y Valentina Belizán: tango argentino, clases, workshops y espectáculos.",
+      "Ariel Giorda y Valentina Belizán: tango argentino, clases, workshops y espectáculos.",
     heroEyebrow: "Tango argentino · Buenos Aires",
-    heroHeadline: "Ariel Giordanengo & Valentina Belizán",
+    heroHeadline: "Ariel Giorda &\nValentina Belizán",
     heroCopy:
       "Un abrazo, una conversación, una forma de estar en el mundo. Los invitamos a bailarla con nosotros.",
     aboutTitle: "Dos bailarines, un solo abrazo.",
@@ -101,11 +101,11 @@ export const fallbackContent: Record<Locale, LandingContent> = {
   },
   en: {
     language: "en",
-    title: "Ariel Giordanengo & Valentina Belizán — Argentine Tango",
+    title: "Ariel Giorda & Valentina Belizán — Argentine Tango",
     description:
-      "Ariel Giordanengo and Valentina Belizán: Argentine tango, classes, workshops and performances.",
+      "Ariel Giorda and Valentina Belizán: Argentine tango, classes, workshops and performances.",
     heroEyebrow: "Argentine Tango · Buenos Aires",
-    heroHeadline: "Ariel Giordanengo & Valentina Belizán",
+    heroHeadline: "Ariel Giorda & Valentina Belizán",
     heroCopy:
       "An embrace, a conversation, a way of being in the world. Come and dance it with us.",
     aboutTitle: "Two dancers, one embrace.",

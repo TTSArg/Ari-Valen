@@ -221,6 +221,7 @@ em {
   margin: 0 0 1.2rem;
   font-size: clamp(3rem, 8vw, 6.4rem);
   line-height: 0.98;
+  white-space: pre-line;
 }
 
 .hero-copy {
