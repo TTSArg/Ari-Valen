@@ -201,7 +201,7 @@ em {
   height: 109.8901%;
   object-fit: cover;
   object-position: center bottom;
-  opacity: 0.40;
+  opacity: 0.60;
   transform: scale(1.04);
   transform-origin: center bottom;
 }
@@ -310,6 +310,16 @@ em {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.gallery-image img {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.gallery-image:nth-child(2) img {
+  object-position: center 80%;
+  transform: scale(1.05);
 }
 
 .media-placeholder p,
@@ -471,6 +481,7 @@ em {
 .gallery-image {
   width: 100%;
   aspect-ratio: 3 / 4;
+  overflow: hidden;
   padding: 0;
   border: 1px solid var(--line);
   background: var(--deep);
@@ -672,6 +683,10 @@ em {
 
   .hero-copy {
     font-size: 1.25rem;
+  }
+
+  .cta-row {
+    margin-top: 4rem;
   }
 
   .brand {

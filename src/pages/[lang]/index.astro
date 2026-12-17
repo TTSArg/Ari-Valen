@@ -13,7 +13,7 @@ const language = Astro.params.lang as Locale;
 const content = await getLandingContent(language);
 const labels = sectionLabels[language];
 const portrait = cloudinaryImage(content.portrait, 1000);
-const heroPhoto = cloudinaryImage(content.heroPhoto, 2600, 30);
+const heroPhoto = cloudinaryImage(content.heroPhoto, 2600, 100);
 const galleryPhotos = content.gallery
   .map((photo) => ({
     src: cloudinaryImage(photo, 900),
