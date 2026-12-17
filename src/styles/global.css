@@ -313,6 +313,10 @@ em {
   object-fit: cover;
 }
 
+.portrait img {
+  object-position: 60% center;
+}
+
 .gallery-image img {
   object-fit: cover;
   object-position: center bottom;
