@@ -115,7 +115,8 @@ export const landingPage = defineType({
     defineField({ name: "contactCopy", title: "Contact · Copy", type: "text", rows: 3 }),
     defineField({ name: "email", title: "Contact email", type: "string", validation: (rule) => rule.email() }),
     defineField({ name: "whatsapp", title: "WhatsApp number with country code", type: "string" }),
-    defineField({ name: "instagram", title: "Instagram URL", type: "url" }),
+    defineField({ name: "instagramValentina", title: "Valentina · Instagram URL", type: "url" }),
+    defineField({ name: "instagramAriel", title: "Ariel · Instagram URL", type: "url" }),
     defineField({ name: "youtube", title: "YouTube URL", type: "url" }),
   ],
   preview: {

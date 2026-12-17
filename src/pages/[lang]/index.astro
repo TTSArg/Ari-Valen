@@ -209,7 +209,30 @@ function videoEmbed(url: string): string | undefined {
           ? <a class="button" href={`mailto:${content.email}`}>{language === "es" ? "Escribinos" : "Write to us"}</a>
           : <p class="card-meta">{language === "es" ? "Agregá el correo de contacto en Sanity para recibir consultas." : "Add a contact email in Sanity to receive enquiries."}</p>}
         <div class="social-links">
-          {content.instagram && <a href={content.instagram} rel="noreferrer" target="_blank">Instagram</a>}
+          {content.instagramValentina && (
+            <a
+              aria-label={language === "es" ? "Instagram de Valentina" : "Valentina's Instagram"}
+              class="instagram-link"
+              href={content.instagramValentina}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <span class="instagram-wordmark">Instagram</span>
+              <span class="instagram-name">Valentina</span>
+            </a>
+          )}
+          {content.instagramAriel && (
+            <a
+              aria-label={language === "es" ? "Instagram de Ariel" : "Ariel's Instagram"}
+              class="instagram-link"
+              href={content.instagramAriel}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <span class="instagram-wordmark">Instagram</span>
+              <span class="instagram-name">Ariel</span>
+            </a>
+          )}
           {content.youtube && <a href={content.youtube} rel="noreferrer" target="_blank">YouTube</a>}
           {content.whatsapp && <a href={`https://wa.me/${content.whatsapp.replace(/\D/g, "")}`} rel="noreferrer" target="_blank">WhatsApp</a>}
         </div>
@@ -217,5 +240,11 @@ function videoEmbed(url: string): string | undefined {
     </section>
   </main>
 
-  <footer class="site-footer">© {new Date().getFullYear()} Ariel Giordanengo &amp; Valentina Belizán</footer>
+  <footer class="site-footer">
+    <span>© {new Date().getFullYear()} Ariel Giordanengo &amp; Valentina Belizán</span>
+    <p class="footer-credit">
+      Desarrollado por
+      <a href="https://ttdigitales.com.ar/" rel="noreferrer" target="_blank">TTDigitales</a>
+    </p>
+  </footer>
 </SiteLayout>

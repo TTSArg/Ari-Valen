@@ -32,7 +32,8 @@ export interface LandingContent {
   contactCopy: string;
   email: string;
   whatsapp?: string;
-  instagram?: string;
+  instagramAriel?: string;
+  instagramValentina?: string;
   youtube?: string;
 }
 
@@ -46,6 +47,8 @@ export const fallbackContent: Record<Locale, LandingContent> = {
     heroHeadline: "Ariel Giorda &\nValentina Belizán",
     heroCopy:
       "Un abrazo, una conversación, una forma de estar en el mundo. Los invitamos a bailarla con nosotros.",
+    instagramAriel: "https://www.instagram.com/arielgiorda/",
+    instagramValentina: "https://www.instagram.com/valentinatangodanza/",
     aboutTitle: "Dos bailarines, un solo abrazo.",
     aboutParagraphs: [
       "Ariel y Valentina son bailarines profesionales de tango argentino que comparten su pasión en escenarios, milongas y aulas de todo el mundo. Reemplacen este texto con su historia real.",
@@ -108,6 +111,8 @@ export const fallbackContent: Record<Locale, LandingContent> = {
     heroHeadline: "Ariel Giorda & Valentina Belizán",
     heroCopy:
       "An embrace, a conversation, a way of being in the world. Come and dance it with us.",
+    instagramAriel: "https://www.instagram.com/arielgiorda/",
+    instagramValentina: "https://www.instagram.com/valentinatangodanza/",
     aboutTitle: "Two dancers, one embrace.",
     aboutParagraphs: [
       "Ariel and Valentina are professional Argentine tango dancers who share their passion on stages, in milongas and classrooms around the world. Replace this sample text with their story.",

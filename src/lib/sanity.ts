@@ -18,7 +18,8 @@ const landingQuery = `*[_type == "landingPage" && language == $language][0]{
   language, title, description, heroEyebrow, heroHeadline, heroCopy, heroPhoto,
   aboutTitle, aboutParagraphs, portrait, credentials, quote, values,
   classesTitle, classes, videosTitle, videos, galleryTitle, gallery,
-  tourTitle, tours, contactTitle, contactCopy, email, whatsapp, instagram, youtube
+  tourTitle, tours, contactTitle, contactCopy, email, whatsapp,
+  instagramAriel, instagramValentina, youtube
 }`;
 
 export async function getLandingContent(language: Locale): Promise<LandingContent> {
@@ -30,6 +31,8 @@ export async function getLandingContent(language: Locale): Promise<LandingConten
   return {
     ...fallback,
     ...content,
+    instagramAriel: content.instagramAriel ?? fallback.instagramAriel,
+    instagramValentina: content.instagramValentina ?? fallback.instagramValentina,
     aboutParagraphs: content.aboutParagraphs ?? fallback.aboutParagraphs,
     credentials: content.credentials ?? fallback.credentials,
     values: content.values ?? fallback.values,

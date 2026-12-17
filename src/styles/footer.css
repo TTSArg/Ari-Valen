@@ -1,0 +1,13 @@
+.footer-credit {
+  margin: 0.35rem 0 0;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.footer-credit a {
+  color: var(--teal);
+}
+
+.footer-credit a:hover {
+  color: var(--silver);
+}

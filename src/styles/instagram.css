@@ -1,0 +1,21 @@
+.instagram-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.instagram-wordmark {
+  font-family: "Grand Hotel", cursive;
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.instagram-name {
+  color: var(--muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
