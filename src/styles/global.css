@@ -314,7 +314,7 @@ em {
 }
 
 .portrait img {
-  object-position: 60% center;
+  object-position: center;
 }
 
 .gallery-image img {
@@ -648,6 +648,10 @@ em {
 @media (max-width: 560px) {
   .section {
     padding: 4.5rem 6%;
+  }
+
+  #duo {
+    padding-top: 1.5rem;
   }
 
   .hero {
