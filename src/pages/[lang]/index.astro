@@ -32,8 +32,11 @@ function videoEmbed(url: string): string | undefined {
       return id ? `https://www.youtube-nocookie.com/embed/${id}` : undefined;
     }
     if (parsed.hostname === "vimeo.com" || parsed.hostname === "www.vimeo.com") {
-      const id = parsed.pathname.split("/").filter(Boolean).pop();
-      return id && /^\d+$/.test(id) ? `https://player.vimeo.com/video/${id}` : undefined;
+      const [id, hash] = parsed.pathname.split("/").filter(Boolean);
+      if (!id || !/^\d+$/.test(id)) return undefined;
+      return hash && /^[a-zA-Z0-9]+$/.test(hash)
+        ? `https://player.vimeo.com/video/${id}?h=${hash}`
+        : `https://player.vimeo.com/video/${id}`;
     }
   } catch {
     return undefined;
