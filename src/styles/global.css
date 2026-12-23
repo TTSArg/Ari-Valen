@@ -320,7 +320,7 @@ em {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border: 1px dashed rgb(74 139 140 / 55%);
+  border: 1px solid rgb(230 233 239 / 8%);
   background:
     repeating-linear-gradient(135deg, var(--deep), var(--deep) 14px, #0a1424 14px, #0a1424 28px);
   color: var(--muted);
@@ -328,8 +328,14 @@ em {
 }
 
 .portrait {
+  height: 100%;
   min-height: 520px;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: auto;
+  border: 0;
+  background: transparent;
+  box-shadow:
+    0 0 0 1px rgb(230 233 239 / 7%),
+    0 18px 45px rgb(3 7 10 / 22%);
 }
 
 .portrait img,
@@ -581,6 +587,16 @@ em {
   background: var(--deep);
 }
 
+.trajectory-lead {
+  max-width: 760px;
+  margin: -1.25rem 0 0;
+  color: var(--muted);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
 .profile-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -627,6 +643,26 @@ em {
   filter: saturate(0.88);
 }
 
+.profile-text-card {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1rem, 1.8vw, 1.75rem);
+  border: 1px solid rgb(230 233 239 / 14%);
+  background:
+    radial-gradient(circle at 20% 15%, rgb(74 139 140 / 12%), transparent 42%),
+    var(--deep);
+}
+
+.profile-text-card p {
+  margin: 0;
+  color: rgb(230 233 239 / 88%);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(0.85rem, 1.15vw, 1.15rem);
+  font-style: normal;
+  line-height: 1.42;
+}
+
 .profile-panel > p {
   max-width: 520px;
   margin: 1.25rem 0 0;
@@ -635,6 +671,74 @@ em {
   font-size: 1.25rem;
   font-style: italic;
   line-height: 1.4;
+}
+
+.profile-details {
+  max-width: 320px;
+  margin: 1.25rem auto 0;
+  border-top: 1px solid rgb(230 233 239 / 18%);
+  border-bottom: 1px solid rgb(230 233 239 / 18%);
+  color: var(--muted);
+}
+
+.profile-details summary {
+  min-height: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+  cursor: pointer;
+  color: var(--silver);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.profile-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-details summary span {
+  color: var(--teal);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  transition: transform 0.25s ease;
+}
+
+.profile-details[open] summary span {
+  transform: rotate(45deg);
+}
+
+.profile-details-content {
+  padding: 0.25rem 0 1.25rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.profile-details-content h4 {
+  margin: 1.1rem 0 0.45rem;
+  color: var(--silver);
+  font-size: 1.25rem;
+}
+
+.profile-details-content p {
+  margin: 0;
+}
+
+.profile-details-content ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-details-content li::before {
+  content: "—";
+  margin-right: 0.5rem;
+  color: var(--teal);
 }
 
 .video-frame {
@@ -757,6 +861,16 @@ em {
   transition: transform 0.6s ease, filter 0.6s ease;
 }
 
+.duo-portrait-open {
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .duo-portrait-card:hover img {
   transform: scale(1.015);
   filter: saturate(1) contrast(1.03);
@@ -774,7 +888,155 @@ em {
   font-style: italic;
   line-height: 1.15;
   text-align: right;
-  text-shadow: 0 2px 14px rgb(3 7 10 / 80%);
+  text-shadow:
+    0 1px 5px rgb(3 7 10 / 62%),
+    0 0 12px rgb(3 7 10 / 28%);
+}
+
+.duo-carousel-arrow {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid rgb(230 233 239 / 28%);
+  border-radius: 50%;
+  background: rgb(3 7 10 / 58%);
+  color: #f4f2ee;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.duo-carousel-arrow:hover {
+  border-color: rgb(230 233 239 / 65%);
+  background: rgb(3 7 10 / 82%);
+}
+
+.duo-carousel-arrow-prev {
+  left: 1rem;
+}
+
+.duo-carousel-arrow-next {
+  right: 1rem;
+}
+
+.carousel-chevron,
+.lightbox-chevron {
+  width: 0.62rem;
+  height: 0.62rem;
+  display: block;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.carousel-chevron-prev,
+.lightbox-chevron-prev {
+  transform: rotate(-135deg);
+}
+
+.carousel-chevron-next,
+.duo-carousel-lightbox-arrow-next .lightbox-chevron {
+  transform: rotate(45deg);
+}
+
+.duo-carousel-lightbox {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  border: 0;
+  background: rgb(3 7 10 / 94%);
+  backdrop-filter: blur(10px);
+}
+
+.duo-carousel-lightbox-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid rgb(230 233 239 / 24%);
+  border-radius: 50%;
+  background: rgb(3 7 10 / 48%);
+  color: #f4f2ee;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.duo-carousel-lightbox-arrow:hover {
+  border-color: rgb(230 233 239 / 62%);
+  background: rgb(3 7 10 / 78%);
+}
+
+.duo-carousel-lightbox-arrow-prev {
+  left: clamp(1rem, 4vw, 3.5rem);
+}
+
+.duo-carousel-lightbox-arrow-next {
+  right: clamp(1rem, 4vw, 3.5rem);
+}
+
+.duo-carousel-lightbox-close {
+  position: absolute;
+  z-index: 2;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(230 233 239 / 28%);
+  border-radius: 50%;
+  background: rgb(3 7 10 / 60%);
+  color: #f4f2ee;
+  cursor: pointer;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.duo-carousel-lightbox-figure {
+  position: relative;
+  max-width: min(92vw, 1100px);
+  max-height: 88svh;
+  margin: 0;
+  border: 1px solid rgb(230 233 239 / 12%);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
+}
+
+.duo-carousel-lightbox-figure img {
+  max-width: min(92vw, 1100px);
+  max-height: 88svh;
+  display: block;
+  object-fit: contain;
+}
+
+.duo-carousel-lightbox-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1.8rem 2.25rem 1.55rem;
+  color: #f4f2ee;
+  background: linear-gradient(180deg, transparent, rgb(3 7 10 / 82%) 45%, rgb(3 7 10 / 94%));
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 2.15rem);
+  font-style: italic;
+  line-height: 1.2;
+  text-align: right;
+  text-shadow:
+    0 2px 10px rgb(3 7 10 / 88%),
+    0 0 18px rgb(3 7 10 / 48%);
 }
 
 .lightbox {
@@ -885,7 +1147,7 @@ em {
 .contact-section {
   position: relative;
   isolation: isolate;
-  min-height: 620px;
+  min-height: 434px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -899,11 +1161,20 @@ em {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 50%;
+  width: 46%;
   background-image:
-    linear-gradient(90deg, #020202 0%, rgb(2 2 2 / 72%) 8%, rgb(2 2 2 / 8%) 42%, rgb(2 2 2 / 5%) 100%),
+    linear-gradient(
+      90deg,
+      #020202 0%,
+      #020202 18%,
+      rgb(2 2 2 / 96%) 24%,
+      rgb(2 2 2 / 68%) 30%,
+      rgb(2 2 2 / 24%) 38%,
+      transparent 48%,
+      transparent 100%
+    ),
     url("/DSC6739web.jpg");
-  background-position: left 58%, center 58%;
+  background-position: center top, right 58%;
   background-repeat: no-repeat;
   background-size: 100% 100%, contain;
   content: "";
@@ -934,22 +1205,43 @@ em {
 }
 
 @media (max-width: 900px) {
+  .duo-carousel-lightbox {
+    padding: 1rem;
+  }
+
+  .duo-carousel-lightbox-close {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .duo-carousel-lightbox-caption {
+    padding: 1.25rem 1.25rem 1rem;
+    font-size: clamp(1.05rem, 5vw, 1.35rem);
+    line-height: 1.25;
+    text-align: center;
+  }
+
   .contact-section {
-    min-height: 620px;
+    min-height: 660px;
     align-items: flex-start;
+    justify-content: center;
     padding-top: 2.75rem;
   }
 
   .contact-section::before {
     top: auto;
     width: 100%;
-    height: 58%;
-    background-position: center 58%;
-    background-size: 100% 100%, contain;
+    height: 66%;
+    background-image:
+      linear-gradient(180deg, #020202 0%, rgb(2 2 2 / 96%) 8%, rgb(2 2 2 / 48%) 24%, transparent 48%, transparent 100%),
+      url("/DSC6739web.jpg");
+    background-position: center top, center 58%;
+    background-repeat: no-repeat;
+    background-size: 100% 100%, cover;
   }
 
   .contact {
-    max-width: 280px;
+    max-width: 330px;
     align-items: center;
     text-align: center;
   }
@@ -957,7 +1249,8 @@ em {
   .contact-section h2 {
     margin-left: auto;
     margin-right: auto;
-    font-size: 2.2rem;
+    font-size: clamp(1.35rem, 6.3vw, 1.65rem);
+    white-space: nowrap;
   }
 
   .contact-copy {
@@ -1038,20 +1331,17 @@ em {
   }
 
   .duo-carousel-arrow {
-    position: absolute;
-    z-index: 3;
-    top: 50%;
-    right: 1.25rem;
-    transform: translateY(-50%);
-    width: 3.25rem;
-    height: 3.25rem;
-    display: grid;
-    place-items: center;
+    z-index: 5;
     border: 1px solid rgb(230 233 239 / 35%);
-    border-radius: 50%;
     background: rgb(3 7 10 / 78%);
-    color: #f4f2ee;
-    cursor: pointer;
+  }
+
+  .duo-carousel-arrow-prev {
+    left: 0.75rem;
+  }
+
+  .duo-carousel-arrow-next {
+    right: 0.75rem;
   }
 
   .tour-row {

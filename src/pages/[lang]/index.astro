@@ -32,6 +32,34 @@ const valentinaPhotos = galleryPhotos.filter((photo, index) => {
   if (alt.includes("ariel") && alt.includes("valentina")) return index % 2 === 1;
   return false;
 });
+const valentinaProfilePhotos = [
+  {
+    src: "/trayectoria/valentina/1_valentina.jpg",
+    alt: language === "es" ? "Valentina en posición de danza" : "Valentina in a dance pose",
+  },
+  {
+    src: "/trayectoria/valentina/2_valentina.jpg",
+    alt: language === "es" ? "Retrato de Valentina" : "Portrait of Valentina",
+  },
+  {
+    src: "/trayectoria/valentina/3_valentina.jpg",
+    alt: language === "es" ? "Valentina en escenario" : "Valentina on stage",
+  },
+];
+const arielProfilePhotos = [
+  {
+    src: "/trayectoria/ariel/1_Ariel.jpg",
+    alt: language === "es" ? "Ariel de pie en posición de danza" : "Ariel standing in a dance pose",
+  },
+  {
+    src: "/trayectoria/ariel/2_Ariel.jpg",
+    alt: language === "es" ? "Retrato de Ariel" : "Portrait of Ariel",
+  },
+  {
+    src: "/trayectoria/ariel/3_Ariel.jpg",
+    alt: language === "es" ? "Ariel bailando con Valentina" : "Ariel dancing with Valentina",
+  },
+];
 const duoPhotos = [
   {
     src: "/duo/1_tecnico.PNG",
@@ -84,9 +112,9 @@ function videoEmbed(url: string): string | undefined {
     <a aria-label="Ariel and Valentina, home" class="brand" href="#inicio">A <span class="brand-amp">&amp;</span> V</a>
     <nav aria-label={language === "es" ? "Navegación principal" : "Main navigation"} class="site-nav">
       <a class="section-link" href="#duo">{labels.about}</a>
-      <a class="section-link" href="#clases">{labels.classes}</a>
       <a class="section-link" href="#videos">{labels.videos}</a>
-      <a class="section-link" href="#gira">{labels.tours}</a>
+      <a class="section-link" href="#trayectoria">{language === "es" ? "Trayectoria" : "Career"}</a>
+      <a class="section-link" href="#clases">{labels.classes}</a>
       <a class="section-link" href="#contacto">{labels.contact}</a>
       <span aria-label="Language" class="locale-switch">
         <a aria-current={language === "es" ? "page" : undefined} href="/es/">ES</a>
@@ -97,9 +125,9 @@ function videoEmbed(url: string): string | undefined {
       <summary>{language === "es" ? "Menú" : "Menu"} ☰</summary>
       <nav aria-label={language === "es" ? "Navegación móvil" : "Mobile navigation"} class="mobile-menu-panel">
         <a href="#duo">{labels.about}</a>
-        <a href="#clases">{labels.classes}</a>
         <a href="#videos">{labels.videos}</a>
-        <a href="#gira">{labels.tours}</a>
+        <a href="#trayectoria">{language === "es" ? "Trayectoria" : "Career"}</a>
+        <a href="#clases">{labels.classes}</a>
         <a href="#contacto">{labels.contact}</a>
       </nav>
     </details>
@@ -146,10 +174,6 @@ function videoEmbed(url: string): string | undefined {
               <span>{language === "es" ? "Trayectoria" : "Career"}</span>
               <span aria-hidden="true">↘</span>
             </a>
-            <a class="profile-link" href="#trayectoria">
-              <span>{language === "es" ? "Formación" : "Training"}</span>
-              <span aria-hidden="true">↘</span>
-            </a>
           </div>
         </div>
       </div>
@@ -186,10 +210,6 @@ function videoEmbed(url: string): string | undefined {
               {videoEmbed(video.url)
                 ? <iframe class="video-frame" src={videoEmbed(video.url)} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 : <div class="media-placeholder video-frame"><p><strong>{video.title}</strong>{language === "es" ? "Enlace de video no válido" : "Invalid video link"}</p></div>}
-              <div class="video-heading">
-                <h3>{video.title}</h3>
-                {video.cityYear && <span>{video.cityYear}</span>}
-              </div>
             </div>
           ))}
           {content.videos.length > 1 && (
@@ -199,7 +219,6 @@ function videoEmbed(url: string): string | undefined {
                   {videoEmbed(video.url)
                     ? <iframe class="video-frame" src={videoEmbed(video.url)} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     : <div class="media-placeholder video-frame"><p><strong>{video.title}</strong>{language === "es" ? "Enlace de video no válido" : "Invalid video link"}</p></div>}
-                  <div class="video-heading"><h3>{video.title}</h3><span>{video.cityYear}</span></div>
                 </div>
               ))}
             </div>
@@ -251,12 +270,16 @@ function videoEmbed(url: string): string | undefined {
         </article>
       </div>
     </section>
-
     <section aria-labelledby="trayectoria-title" class="section trajectory-section" id="trayectoria">
-      <p class="tag">{language === "es" ? "Anexo" : "Appendix"}</p>
+      <p class="tag">{language === "es" ? "Trayectoria" : "Our journey"}</p>
       <h2 id="trayectoria-title">
-        {language === "es" ? "Trayectoria individual" : "Individual journeys"}
+        {language === "es" ? "Nuestros caminos" : "Our paths"}
       </h2>
+      <p class="trajectory-lead">
+        {language === "es"
+          ? "Conocenos un poco más."
+          : "Get to know us a little better."}
+      </p>
       <div class="profile-grid">
         <article class="profile-panel">
           <div class="profile-panel-heading">
@@ -264,15 +287,36 @@ function videoEmbed(url: string): string | undefined {
             <span>{language === "es" ? "Bailarín & artista" : "Dancer & artist"}</span>
           </div>
           <div class="profile-gallery">
-            {arielPhotos.slice(0, 4).map((photo) => (
+            {arielProfilePhotos.map((photo) => (
               <img alt={photo.alt} loading="lazy" src={photo.src} />
             ))}
+            <article class="profile-text-card">
+              <p>
+                {language === "es"
+                  ? "Bailarín y docente, formado en el Estudio Dinzel y en Cxuce Tango. Ha bailado en compañías, espectáculos y milongas de Buenos Aires y del exterior. Pone la técnica al servicio del juego, la expresión y el diálogo en el abrazo."
+                  : "Dancer and educator, trained at Estudio Dinzel and Cxuce Tango. He has performed with companies and in shows and milongas in Buenos Aires and abroad. He places technique at the service of play, expression and dialogue in the embrace."}
+              </p>
+            </article>
           </div>
-          <p>
-            {language === "es"
-              ? "Recorrido artístico, musicalidad y técnica al servicio de una danza abierta y precisa."
-              : "An artistic path shaped by musicality and technique in service of an open, precise dance."}
-          </p>
+          <details class="profile-details">
+            <summary>
+              {language === "es" ? "Conocé más de Ariel" : "Get to know Ariel"}
+              <span aria-hidden="true">+</span>
+            </summary>
+            <div class="profile-details-content">
+              <h4>{language === "es" ? "Bailarín y docente de tango" : "Tango dancer and educator"}</h4>
+              <p>
+                {language === "es"
+                  ? "Su camino en el tango une el escenario, la milonga y la enseñanza. Se presentó con compañías, en espectáculos y en exhibiciones en milongas de Buenos Aires y del exterior. Desde temprano dio clases en escuelas de tango, en grupos y de forma particular. En su baile y en su docencia, pone la técnica al servicio del juego, la expresión y el drama, y entiende el tango como un diálogo en permanente construcción."
+                  : "His path in tango unites the stage, the milonga and teaching. He has performed with companies, in shows and in exhibitions at milongas in Buenos Aires and abroad. From an early stage, he taught in tango schools, in groups and privately. In both his dancing and teaching, he places technique at the service of play, expression and drama, understanding tango as an ever-evolving dialogue."}
+              </p>
+              <h4>{language === "es" ? "Formación" : "Training"}</h4>
+              <ul>
+                <li>{language === "es" ? "Estudio Dinzel: diálogo entre los dos roles, comunicación e improvisación." : "Estudio Dinzel: dialogue between both roles, communication and improvisation."}</li>
+                <li>{language === "es" ? "Cxuce Tango: nuevas herramientas técnicas y profundización en tango salón y escenario." : "Cxuce Tango: new technical tools and deeper study of social and stage tango."}</li>
+              </ul>
+            </div>
+          </details>
         </article>
         <article class="profile-panel">
           <div class="profile-panel-heading">
@@ -280,15 +324,38 @@ function videoEmbed(url: string): string | undefined {
             <span>{language === "es" ? "Bailarina & artista" : "Dancer & artist"}</span>
           </div>
           <div class="profile-gallery">
-            {valentinaPhotos.slice(0, 4).map((photo) => (
+            {valentinaProfilePhotos.map((photo) => (
               <img alt={photo.alt} loading="lazy" src={photo.src} />
             ))}
+            <article class="profile-text-card">
+              <p>
+                {language === "es"
+                  ? "Bailarina y docente, baila desde los cuatro años y lleva quince en el tango. Formada en la Escuela Nacional de Danzas, ha actuado en Argentina y en el exterior. Enseña con la convicción de que la danza sana y el tango es un lenguaje universal."
+                  : "Dancer and educator, she has danced since the age of four and has spent fifteen years in tango. Trained at the Escuela Nacional de Danzas, she has performed in Argentina and abroad. She teaches with the conviction that dance heals and tango is a universal language."}
+              </p>
+            </article>
           </div>
-          <p>
-            {language === "es"
-              ? "Expresión, escucha y sensibilidad para construir cada abrazo desde la conexión."
-              : "Expression, listening and sensitivity to build every embrace through connection."}
-          </p>
+          <details class="profile-details">
+            <summary>
+              {language === "es" ? "Conocé más de Valentina" : "Get to know Valentina"}
+              <span aria-hidden="true">+</span>
+            </summary>
+            <div class="profile-details-content">
+              <h4>{language === "es" ? "Bailarina y docente de tango" : "Tango dancer and educator"}</h4>
+              <p>
+                {language === "es"
+                  ? "La danza la acompaña desde los cuatro años y el tango, desde hace quince. Actuó como solista, en pareja y en compañías, en importantes teatros, cruceros, milongas, videoclips, películas de danza y espectáculos en Buenos Aires y en el exterior. También dirigió y coreografió una obra propia de danza teatro. Hoy enseña a personas de todas las edades y nacionalidades, convencida del poder sanador de la danza y comprometida con la identidad cultural del tango argentino."
+                  : "Dance has accompanied her since the age of four, and tango for fifteen years. She has performed as a soloist, in couples and with companies in major theatres, cruises, milongas, music videos, dance films and shows in Buenos Aires and abroad. She also directed and choreographed her own dance-theatre work. Today she teaches people of all ages and nationalities, convinced of dance's healing power and committed to the cultural identity of Argentine tango."}
+              </p>
+              <h4>{language === "es" ? "Formación" : "Training"}</h4>
+              <ul>
+                <li>{language === "es" ? "Intérprete en Danza Clásica y Contemporánea, Escuela Nacional de Danzas de Buenos Aires." : "Classical and Contemporary Dance performer, Escuela Nacional de Danzas de Buenos Aires."}</li>
+                <li>{language === "es" ? "Estudios de Composición Coreográfica en Danza, Universidad Nacional de las Artes (UNA)." : "Dance Choreographic Composition studies, Universidad Nacional de las Artes (UNA)."} </li>
+                <li>{language === "es" ? "Tango salón y escenario, en distintos estilos y escuelas, con grandes maestros." : "Social and stage tango in different styles and schools, with renowned masters."}</li>
+                <li>{language === "es" ? "Exploración de otras disciplinas de la danza." : "Exploration of other dance disciplines."}</li>
+              </ul>
+            </div>
+          </details>
         </article>
       </div>
     </section>
