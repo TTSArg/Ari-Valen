@@ -45,14 +45,16 @@ export const fallbackContent: Record<Locale, LandingContent> = {
       "Ariel Giorda y Valentina Belizán: tango argentino, clases, workshops y espectáculos.",
     heroEyebrow: "Tango argentino · Buenos Aires",
     heroHeadline: "Ariel Giorda &\nValentina Belizán",
-    heroCopy:
-      "Un abrazo, una conversación, una forma de estar en el mundo. Los invitamos a bailarla con nosotros.",
+    heroCopy: "El tango, un diálogo vivo en el abrazo",
     instagramAriel: "https://www.instagram.com/arielgiorda/",
     instagramValentina: "https://www.instagram.com/valentinatangodanza/",
-    aboutTitle: "Dos bailarines, un solo abrazo.",
+    aboutTitle: "Dos caminos, un mismo abrazo",
     aboutParagraphs: [
-      "Ariel y Valentina son bailarines profesionales de tango argentino que comparten su pasión en escenarios, milongas y aulas de todo el mundo. Reemplacen este texto con su historia real.",
-      "Creen que el tango se aprende con paciencia, escucha y mucha calidez: cada persona, sin importar su nivel, es bienvenida.",
+      "El tango, un diálogo vivo entre dos personas que se abrazan para bailar.",
+      "Con un amplio recorrido en el tango, nos encontramos en 2022. Desde entonces construimos una propuesta donde la técnica está al servicio de la expresión: escuchar, proponer y responder. Una conversación que nace en el abrazo, con raíz en la cultura argentina.",
+      "Hemos pasado por el Palacio Libertad (ex CCK) y los teatros Metropolitan, Margarita Xirgu, Payó y La Comedia, y colaborado con Tango Bardo, Sexteto Fantasma y Los Herederos del Compás.",
+      "Seguimos aprendiendo, como alumnos en Cxuce Tango Estudio, y compartimos clases, workshops y exhibiciones en Porteño y Bailarín, En lo de Balmaceda, Salón Marabú y Complejo Belgrano, entre muchos otros más.",
+      "Te damos la bienvenida. Seguí explorando el tango con nosotros.",
     ],
     credentials: [
       { title: "Trayectoria", description: "Logros, escenarios y premios por completar." },
@@ -108,15 +110,17 @@ export const fallbackContent: Record<Locale, LandingContent> = {
     description:
       "Ariel Giorda and Valentina Belizán: Argentine tango, classes, workshops and performances.",
     heroEyebrow: "Argentine Tango · Buenos Aires",
-    heroHeadline: "Ariel Giorda & Valentina Belizán",
-    heroCopy:
-      "An embrace, a conversation, a way of being in the world. Come and dance it with us.",
+    heroHeadline: "Ariel Giorda &\nValentina Belizán",
+    heroCopy: "Tango, a living dialogue within the embrace",
     instagramAriel: "https://www.instagram.com/arielgiorda/",
     instagramValentina: "https://www.instagram.com/valentinatangodanza/",
-    aboutTitle: "Two dancers, one embrace.",
+    aboutTitle: "Two paths, one embrace",
     aboutParagraphs: [
-      "Ariel and Valentina are professional Argentine tango dancers who share their passion on stages, in milongas and classrooms around the world. Replace this sample text with their story.",
-      "They believe tango is learned with patience, listening and warmth: everyone, whatever their level, is welcome.",
+      "Tango, a living dialogue between two people who embrace to dance.",
+      "With extensive experience in tango, we met in 2022. Since then, we have been building an approach in which technique serves expression: listening, proposing, and responding. A conversation born in the embrace, rooted in Argentine culture.",
+      "We have performed at Palacio Libertad (formerly CCK) and the Metropolitan, Margarita Xirgu, Payó, and La Comedia theaters, and collaborated with Tango Bardo, Sexteto Fantasma, and Los Herederos del Compás.",
+      "We keep learning, as students at Cxuce Tango Estudio, and we share classes, workshops, and exhibitions at Porteño y Bailarín, En lo de Balmaceda, Salón Marabú, and Complejo Belgrano, among many others.",
+      "Welcome. Keep exploring tango with us.",
     ],
     credentials: [
       { title: "Career", description: "Achievements, stages and awards to be completed." },

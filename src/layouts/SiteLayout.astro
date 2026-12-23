@@ -33,7 +33,7 @@ const canonical = Astro.site ? new URL(`/${language}/`, Astro.site) : undefined;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Grand+Hotel&family=Plus+Jakarta+Sans:wght@300;400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
@@ -64,10 +64,7 @@ const canonical = Astro.site ? new URL(`/${language}/`, Astro.site) : undefined;
             return;
           }
 
-          if (!heroPhoto.naturalWidth || !heroPhoto.naturalHeight) return;
-
-          const fullImageHeight = hero.clientWidth * heroPhoto.naturalHeight / heroPhoto.naturalWidth;
-          hero.style.height = `${fullImageHeight * 0.91}px`;
+          hero.style.height = "";
         };
 
         if (heroPhoto.complete) {

@@ -31,6 +31,13 @@ export async function getLandingContent(language: Locale): Promise<LandingConten
   return {
     ...fallback,
     ...content,
+    heroCopy: language === "es"
+      ? "El tango, un diálogo vivo en el abrazo"
+      : "Tango, a living dialogue within the embrace",
+    aboutTitle: language === "es"
+      ? "Dos caminos, un mismo abrazo"
+      : "Two paths, one embrace",
+    aboutParagraphs: fallback.aboutParagraphs,
     instagramAriel: content.instagramAriel ?? fallback.instagramAriel,
     instagramValentina: content.instagramValentina ?? fallback.instagramValentina,
     aboutParagraphs: content.aboutParagraphs ?? fallback.aboutParagraphs,

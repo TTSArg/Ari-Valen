@@ -1,5 +1,5 @@
 ---
-import LightboxGallery from "@/components/LightboxGallery";
+import DuoPortraitCarousel from "@/components/DuoPortraitCarousel";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { cloudinaryImage } from "@/lib/cloudinary";
 import { getLandingContent } from "@/lib/sanity";
@@ -20,6 +20,40 @@ const galleryPhotos = content.gallery
     alt: photo.alt ?? "",
   }))
   .filter((photo): photo is { src: string; alt: string } => Boolean(photo.src));
+const arielPhotos = galleryPhotos.filter((photo, index) => {
+  const alt = photo.alt.toLowerCase();
+  if (alt.includes("ariel") && !alt.includes("valentina")) return true;
+  if (alt.includes("ariel") && alt.includes("valentina")) return index % 2 === 0;
+  return false;
+});
+const valentinaPhotos = galleryPhotos.filter((photo, index) => {
+  const alt = photo.alt.toLowerCase();
+  if (alt.includes("valentina") && !alt.includes("ariel")) return true;
+  if (alt.includes("ariel") && alt.includes("valentina")) return index % 2 === 1;
+  return false;
+});
+const duoPhotos = [
+  {
+    src: "/duo/1_tecnico.PNG",
+    alt: language === "es" ? "La técnica se entrena" : "Technique is trained",
+  },
+  {
+    src: "/duo/2_expresion.PNG",
+    alt: language === "es" ? "La expresión en el tango" : "Expression in tango",
+  },
+  {
+    src: "/duo/3_abrazo.PNG",
+    alt: language === "es" ? "El abrazo en el tango" : "The embrace in tango",
+  },
+  {
+    src: "/duo/4_poetico.PNG",
+    alt: language === "es" ? "Escucharse antes del baile" : "Listening before the dance",
+  },
+  {
+    src: "/duo/5_amable.PNG",
+    alt: language === "es" ? "El tango da la bienvenida" : "Tango welcomes everyone",
+  },
+];
 
 function videoEmbed(url: string): string | undefined {
   try {
@@ -76,8 +110,17 @@ function videoEmbed(url: string): string | undefined {
       {heroPhoto && <img alt="" class="hero-photo" fetchpriority="high" src={heroPhoto} />}
       <div class="hero-content">
         <p class="eyebrow">{content.heroEyebrow}</p>
-        <h1 id="hero-title">{content.heroHeadline}</h1>
-        <p class="hero-copy">{content.heroCopy}</p>
+        <h1 id="hero-title" class="hero-signature">
+          {content.heroHeadline.split("\n").map((line, index) => (
+            <span class={index === 0 ? "signature-line signature-first" : "signature-line"}>{line}</span>
+          ))}
+        </h1>
+        <p class="hero-copy">
+          <span class="hero-copy-main">{content.heroCopy}</span>
+          <span class="hero-copy-invite">
+            {language === "es" ? "Los invitamos a bailar con nosotros" : "Come and dance with us"}
+          </span>
+        </p>
         <div class="cta-row">
           <a class="button button-secondary" href="#videos">{labels.watch}</a>
           <a class="button" href="#clases">{labels.classes} &amp; workshops</a>
@@ -95,50 +138,43 @@ function videoEmbed(url: string): string | undefined {
         </div>
         <div class="bio-copy">
           <h2 id="about-title">{content.aboutTitle}</h2>
-          {content.aboutParagraphs.map((paragraph) => (
-            <p>{paragraph}</p>
+          {content.aboutParagraphs.map((paragraph, index) => (
+            <p class={index === 0 ? "bio-lead" : undefined}>{paragraph}</p>
           ))}
           <div class="credentials">
-            {content.credentials.map((item) => (
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            ))}
+            <a class="profile-link" href="#trayectoria">
+              <span>{language === "es" ? "Trayectoria" : "Career"}</span>
+              <span aria-hidden="true">↘</span>
+            </a>
+            <a class="profile-link" href="#trayectoria">
+              <span>{language === "es" ? "Formación" : "Training"}</span>
+              <span aria-hidden="true">↘</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <section aria-label={language === "es" ? "Nuestra filosofía" : "Our philosophy"} class="section section-alt">
-      <blockquote class="quote">“{content.quote}”</blockquote>
-      <div class="card-grid">
-        {content.values.map((item, index) => (
-          <article class="card">
-            <span class="card-number">{["I", "II", "III"][index] ?? String(index + 1)}</span>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section aria-labelledby="classes-title" class="section" id="clases">
-      <p class="tag">{labels.classes} &amp; workshops</p>
-      <h2 id="classes-title">{content.classesTitle}</h2>
-      <div class="card-grid">
-        {content.classes.map((item, index) => (
-          <article class="card">
-            <span class="card-number">{String(index + 1).padStart(2, "0")}</span>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-            {content.email
-              ? <a class="card-meta" href={`mailto:${content.email}?subject=${encodeURIComponent(item.title)}`}>{item.cta} →</a>
-              : <span class="card-meta">{item.cta} →</span>}
-          </article>
-        ))}
-      </div>
-    </section>
+    {duoPhotos.length > 0 && (
+      <section
+        aria-labelledby="duo-gallery-title"
+        class="section duo-gallery-section"
+      >
+        <h2 id="duo-gallery-title">
+          {language === "es" ? "Así vivimos el tango" : "How we live tango"}
+        </h2>
+        <p class="duo-gallery-lead">
+          {language === "es"
+            ? "Lo que buscamos en cada baile y queremos compartir con vos."
+            : "What we seek in every dance and want to share with you."}
+        </p>
+        <DuoPortraitCarousel
+          client:load
+          language={language}
+          photos={duoPhotos}
+        />
+      </section>
+    )}
 
     <section aria-labelledby="videos-title" class="section section-alt" id="videos">
       <p class="tag">{language === "es" ? "Escenario y salón" : "Stage & salon"}</p>
@@ -174,33 +210,89 @@ function videoEmbed(url: string): string | undefined {
           <p><strong>{language === "es" ? "Video destacado" : "Featured video"}</strong>{language === "es" ? "Agregá un enlace de YouTube o Vimeo desde Sanity" : "Add a YouTube or Vimeo link in Sanity"}</p>
         </div>
       )}
-      <h3 class="serif" style="margin: 2.5rem 0 0; font-size: 1.7rem;">{content.galleryTitle}</h3>
-      {galleryPhotos.length
-        ? <LightboxGallery client:visible photos={galleryPhotos} />
-        : <div aria-label={content.galleryTitle} class="gallery-grid">
-            {Array.from({ length: 4 }, (_, index) => (
-              <div class="media-placeholder gallery-placeholder"><p>{language === "es" ? `Foto ${index + 1}` : `Photo ${index + 1}`}</p></div>
+    </section>
+
+    <section aria-labelledby="classes-title" class="section" id="clases">
+      <p class="tag">{labels.classes} &amp; workshops</p>
+      <h2 id="classes-title">{content.classesTitle}</h2>
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <p class="lesson-kicker">{language === "es" ? "Para empezar" : "To begin"}</p>
+          <h3>{language === "es" ? "Clase individual" : "Private lesson"}</h3>
+          <div class="lesson-price">
+            <strong>USD 80</strong>
+            <span>{language === "es" ? "por clase · 60 min" : "per class · 60 min"}</span>
+          </div>
+          <ul>
+            <li>{language === "es" ? "Solo o en pareja" : "Solo or with a partner"}</li>
+            <li>{language === "es" ? "Adaptada a tu nivel" : "Adapted to your level"}</li>
+            <li>{language === "es" ? "Horario flexible en Buenos Aires" : "Flexible schedule in Buenos Aires"}</li>
+          </ul>
+          {content.email
+            ? <a class="lesson-link" href={`mailto:${content.email}?subject=${encodeURIComponent(language === "es" ? "Reserva de clase individual" : "Private lesson booking")}`}>{language === "es" ? "Reservar" : "Book"} →</a>
+            : <span class="lesson-link">{language === "es" ? "Consultar" : "Enquire"} →</span>}
+        </article>
+        <article class="lesson-card lesson-card-featured">
+          <p class="lesson-kicker">{language === "es" ? "Para progresar" : "To progress"}</p>
+          <span class="lesson-badge">{language === "es" ? "Más elegido" : "Most popular"}</span>
+          <h3>{language === "es" ? "Paquete de 4 clases" : "Four-class package"}</h3>
+          <div class="lesson-price">
+            <strong>USD 280</strong>
+            <span>{language === "es" ? "Ahorrás USD 40 · 4 clases de 60 min" : "Save USD 40 · 4 classes of 60 min"}</span>
+          </div>
+          <ul>
+            <li>{language === "es" ? "Seguimiento semana a semana" : "Week-by-week guidance"}</li>
+            <li>{language === "es" ? "Corrección personalizada" : "Personalised feedback"}</li>
+            <li>{language === "es" ? "Técnica, conexión y musicalidad" : "Technique, connection and musicality"}</li>
+          </ul>
+          {content.email
+            ? <a class="lesson-link" href={`mailto:${content.email}?subject=${encodeURIComponent(language === "es" ? "Reserva de paquete de 4 clases" : "Four-class package booking")}`}>{language === "es" ? "Reservar" : "Book"} →</a>
+            : <span class="lesson-link">{language === "es" ? "Consultar" : "Enquire"} →</span>}
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="trayectoria-title" class="section trajectory-section" id="trayectoria">
+      <p class="tag">{language === "es" ? "Anexo" : "Appendix"}</p>
+      <h2 id="trayectoria-title">
+        {language === "es" ? "Trayectoria individual" : "Individual journeys"}
+      </h2>
+      <div class="profile-grid">
+        <article class="profile-panel">
+          <div class="profile-panel-heading">
+            <h3>Ariel Giordanengo</h3>
+            <span>{language === "es" ? "Bailarín & artista" : "Dancer & artist"}</span>
+          </div>
+          <div class="profile-gallery">
+            {arielPhotos.slice(0, 4).map((photo) => (
+              <img alt={photo.alt} loading="lazy" src={photo.src} />
             ))}
-          </div>}
+          </div>
+          <p>
+            {language === "es"
+              ? "Recorrido artístico, musicalidad y técnica al servicio de una danza abierta y precisa."
+              : "An artistic path shaped by musicality and technique in service of an open, precise dance."}
+          </p>
+        </article>
+        <article class="profile-panel">
+          <div class="profile-panel-heading">
+            <h3>Valentina Belizán</h3>
+            <span>{language === "es" ? "Bailarina & artista" : "Dancer & artist"}</span>
+          </div>
+          <div class="profile-gallery">
+            {valentinaPhotos.slice(0, 4).map((photo) => (
+              <img alt={photo.alt} loading="lazy" src={photo.src} />
+            ))}
+          </div>
+          <p>
+            {language === "es"
+              ? "Expresión, escucha y sensibilidad para construir cada abrazo desde la conexión."
+              : "Expression, listening and sensitivity to build every embrace through connection."}
+          </p>
+        </article>
+      </div>
     </section>
-
-    <section aria-labelledby="tour-title" class="section" id="gira">
-      <p class="tag">{language === "es" ? "Gira internacional" : "International tour"}</p>
-      <h2 id="tour-title">{content.tourTitle}</h2>
-      {content.tours.length ? content.tours.map((tour) => (
-        <div class="tour-row">
-          <span class="tour-city">{tour.city}</span>
-          <span class="tour-detail">{tour.detail}</span>
-          {tour.url
-            ? <a class="tour-status" href={tour.url} rel="noreferrer" target="_blank">{tour.status} →</a>
-            : <span class="tour-status">{tour.status}</span>}
-        </div>
-      )) : (
-        <p class="bio-copy">{language === "es" ? "Las próximas fechas y ciudades se publicarán aquí." : "Upcoming dates and cities will be published here."}</p>
-      )}
-    </section>
-
-    <section aria-labelledby="contact-title" class="section section-alt" id="contacto">
+    <section aria-labelledby="contact-title" class="section contact-section" id="contacto">
       <div class="contact">
         <p class="tag">{labels.contact}</p>
         <h2 id="contact-title">{content.contactTitle}</h2>
@@ -217,7 +309,11 @@ function videoEmbed(url: string): string | undefined {
               rel="noreferrer"
               target="_blank"
             >
-              <span class="instagram-wordmark">Instagram</span>
+              <svg aria-hidden="true" class="instagram-icon" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="0.8"></circle>
+              </svg>
               <span class="instagram-name">Valentina</span>
             </a>
           )}
@@ -229,7 +325,11 @@ function videoEmbed(url: string): string | undefined {
               rel="noreferrer"
               target="_blank"
             >
-              <span class="instagram-wordmark">Instagram</span>
+              <svg aria-hidden="true" class="instagram-icon" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="0.8"></circle>
+              </svg>
               <span class="instagram-name">Ariel</span>
             </a>
           )}
