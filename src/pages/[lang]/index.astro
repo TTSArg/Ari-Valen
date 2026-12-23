@@ -121,16 +121,24 @@ function videoEmbed(url: string): string | undefined {
         <a aria-current={language === "en" ? "page" : undefined} href="/en/">EN</a>
       </span>
     </nav>
-    <details class="mobile-menu">
-      <summary>{language === "es" ? "Menú" : "Menu"} ☰</summary>
-      <nav aria-label={language === "es" ? "Navegación móvil" : "Mobile navigation"} class="mobile-menu-panel">
-        <a href="#duo">{labels.about}</a>
-        <a href="#videos">{labels.videos}</a>
-        <a href="#trayectoria">{language === "es" ? "Trayectoria" : "Career"}</a>
-        <a href="#clases">{labels.classes}</a>
-        <a href="#contacto">{labels.contact}</a>
-      </nav>
-    </details>
+    <div class="mobile-header-controls">
+      <span aria-label="Language" class="locale-switch">
+        <a aria-current={language === "es" ? "page" : undefined} href="/es/">ES</a>
+        <a aria-current={language === "en" ? "page" : undefined} href="/en/">EN</a>
+      </span>
+      <details class="mobile-menu">
+        <summary aria-label={language === "es" ? "Abrir menú" : "Open menu"}>
+          <span aria-hidden="true">☰</span>
+        </summary>
+        <nav aria-label={language === "es" ? "Navegación móvil" : "Mobile navigation"} class="mobile-menu-panel">
+          <a href="#duo">{labels.about}</a>
+          <a href="#videos">{labels.videos}</a>
+          <a href="#trayectoria">{language === "es" ? "Trayectoria" : "Career"}</a>
+          <a href="#clases">{labels.classes}</a>
+          <a href="#contacto">{labels.contact}</a>
+        </nav>
+      </details>
+    </div>
   </header>
 
   <main id="main">
@@ -364,9 +372,14 @@ function videoEmbed(url: string): string | undefined {
         <p class="tag">{labels.contact}</p>
         <h2 id="contact-title">{content.contactTitle}</h2>
         <p class="contact-copy">{content.contactCopy}</p>
-        {content.email
-          ? <a class="button" href={`mailto:${content.email}`}>{language === "es" ? "Escribinos" : "Write to us"}</a>
-          : <p class="card-meta">{language === "es" ? "Agregá el correo de contacto en Sanity para recibir consultas." : "Add a contact email in Sanity to receive enquiries."}</p>}
+        <a class="button" href="https://wa.me/5491141842305" rel="noreferrer" target="_blank">
+          {language === "es" ? "Escribinos" : "Write to us"}
+        </a>
+        {content.email && (
+          <a class="button button-secondary" href={`mailto:${content.email}`}>
+            {language === "es" ? "Email" : "Email us"}
+          </a>
+        )}
         <div class="social-links">
           {content.instagramValentina && (
             <a

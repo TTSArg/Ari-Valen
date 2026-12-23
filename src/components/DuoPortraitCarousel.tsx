@@ -33,20 +33,11 @@ export default function DuoPortraitCarousel({
 }: DuoPortraitCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [mobile, setMobile] = useState(false);
   const [activePhoto, setActivePhoto] = useState<{
     src: string;
     alt: string;
     index: number;
   } | null>(null);
-
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 900px)");
-    const update = () => setMobile(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     if (!activePhoto) return;
@@ -76,19 +67,6 @@ export default function DuoPortraitCarousel({
     const nextIndex = (activeIndex + direction + cards.length) % cards.length;
 
     setActiveIndex(nextIndex);
-
-    if (mobile) {
-      cards[nextIndex]?.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    } else if (track) {
-      track.scrollTo({
-        left: cards[nextIndex]?.offsetLeft ?? 0,
-        behavior: "smooth",
-      });
-    }
   };
 
   useEffect(() => {
@@ -98,19 +76,11 @@ export default function DuoPortraitCarousel({
     const card = cards[activeIndex];
     if (!card) return;
 
-    if (mobile) {
-      card.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    } else {
-      track.scrollTo({
-        left: card.offsetLeft,
-        behavior: "smooth",
-      });
-    }
-  }, [activeIndex, mobile]);
+    track.scrollTo({
+      left: card.offsetLeft,
+      behavior: "smooth",
+    });
+  }, [activeIndex]);
 
   if (!photos.length) return null;
 
